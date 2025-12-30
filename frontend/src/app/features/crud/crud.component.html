@@ -1,0 +1,43 @@
+<div class="container">
+
+  <h2>CRUD Simple</h2>
+
+  <form (ngSubmit)="guardar()">
+    <input type="text" placeholder="Nombre"
+      [(ngModel)]="usuario.nombre" name="nombre" required>
+
+    <input type="email" placeholder="Email"
+      [(ngModel)]="usuario.email" name="email" required>
+
+    <input type="text" placeholder="Rol"
+      [(ngModel)]="usuario.rol" name="rol" required>
+
+    <button type="submit">
+      {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+  </form>
+
+  <table *ngIf="usuarios.length > 0">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.rol }}</td>
+        <td>
+          <button class="edit" (click)="editar(u)">Editar</button>
+          <button class="delete" (click)="eliminar(u.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

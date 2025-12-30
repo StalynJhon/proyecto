@@ -1,0 +1,79 @@
+.tickets-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+}
+
+.ticket-card {
+  background: linear-gradient(135deg, #ffffff, #f3f4f6);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-info h3 {
+  margin: 0;
+  color: #4f46e5;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status.vigente {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.usado {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.status.cancelado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.ticket-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn.use {
+  background: #4f46e5;
+  color: white;
+}
+
+.btn.cancel {
+  background: #ef4444;
+  color: white;
+}
+
+.loading, .empty {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+}

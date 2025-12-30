@@ -1,0 +1,42 @@
+<div class="tickets-container">
+
+  <h2>🎟️ Historial de Tickets</h2>
+
+  <div *ngIf="cargando" class="loading">
+    Cargando tickets...
+  </div>
+
+  <div *ngIf="!cargando && tickets.length === 0" class="empty">
+    No tienes tickets registrados
+  </div>
+
+  <div class="ticket-card" *ngFor="let t of tickets">
+    <div class="ticket-info">
+      <h3>{{ t.ticketType }}</h3>
+      <p><strong>Código:</strong> {{ t.ticketCode }}</p>
+      <p><strong>Precio:</strong> ${{ t.priceTicket }}</p>
+      <p><strong>Fecha:</strong> {{ t.purchaseDate | date:'short' }}</p>
+
+      <span class="status" [ngClass]="t.statusTicket">
+        {{ t.statusTicket | uppercase }}
+      </span>
+    </div>
+
+    <div class="ticket-actions">
+      <button 
+        class="btn use"
+        *ngIf="t.statusTicket === 'vigente'"
+        (click)="usarTicket(t.idTicket)">
+        Usar
+      </button>
+
+      <button 
+        class="btn cancel"
+        *ngIf="t.statusTicket === 'vigente'"
+        (click)="cancelarTicket(t.idTicket)">
+        Cancelar
+      </button>
+    </div>
+  </div>
+
+</div>
